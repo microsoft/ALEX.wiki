@@ -86,6 +86,7 @@ size_t max_size() const;
 P& operator[] (const T& key);
 
 P& at(const T& key);
+const P& at(const T& key) const;
 ```
 
 ### Modifiers
@@ -112,14 +113,18 @@ void clear();
 ### Operations
 ```c++
 iterator find(const T& key);
+const_iterator find(const T& key) const;
 
 size_t count(const T& key);
 
 iterator lower_bound(const T& key);
+const_iterator lower_bound(const T& key) const;
 
 iterator upper_bound(const T& key);
+const_iterator upper_bound(const T& key) const;
 
 std::pair<iterator, iterator> equal_range(const T& key);
+std::pair<const_iterator, const_iterator> equal_range(const T& key) const;
 ```
 
 ### Observers and allocator
@@ -224,14 +229,18 @@ void clear();
 ### Operations
 ```c++
 iterator find(const T& key);
+const_iterator find(const T& key) const;
 
 size_t count(const T& key);
 
 iterator lower_bound(const T& key);
+const_iterator lower_bound(const T& key) const;
 
 iterator upper_bound(const T& key);
+const_iterator upper_bound(const T& key) const;
 
 std::pair<iterator, iterator> equal_range(const T& key);
+std::pair<const_iterator, const_iterator> equal_range(const T& key) const;
 ```
 
 ### Observers and allocator
@@ -339,19 +348,23 @@ void clear();
 ### Operations
 ```c++
 iterator find(const T& key);
+const_iterator find(const T& key) const;
 
 size_t count(const T& key);
 
 iterator lower_bound(const T& key);
+const_iterator lower_bound(const T& key) const;
 
 iterator upper_bound(const T& key);
+const_iterator upper_bound(const T& key) const;
 
 std::pair<iterator, iterator> equal_range(const T& key);
+std::pair<const_iterator, const_iterator> equal_range(const T& key) const;
 
 // Directly returns a pointer to the payload found through find(key)
 // This avoids the overhead of creating an iterator
 // Returns null pointer if there is no exact match of the key
-P* get_payload(const T& key)
+P* get_payload(const T& key) const;
 
 // Looks for the last key no greater than the input value
 // Conceptually, this is equal to the last key before upper_bound()
