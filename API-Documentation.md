@@ -47,6 +47,10 @@ AlexMap(const AlexMap& other);
 
 // Assignment operator. All the key/payload pairs are copied
 AlexMap& operator=(const AlexMap& other);
+
+// Bulk loads a sorted array of key-payload pairs.
+// The index must be empty when calling this method.
+void bulk_load(const V values[], int num_keys);
 ```
 
 ### Iterators
@@ -162,6 +166,10 @@ AlexMultimap(const AlexMap& other);
 
 // Assignment operator. All the key/payload pairs are copied
 AlexMultimap& operator=(const AlexMap& other);
+
+// Bulk loads a sorted array of key-payload pairs.
+// The index must be empty when calling this method.
+void bulk_load(const V values[], int num_keys);
 ```
 
 ### Iterators
@@ -270,6 +278,10 @@ Alex(const AlexMap& other);
 
 // Assignment operator. All the key/payload pairs are copied
 Alex& operator=(const AlexMap& other);
+
+// Bulk loads a sorted array of key-payload pairs.
+// The index must be empty when calling this method.
+void bulk_load(const V values[], int num_keys);
 ```
 
 ### Iterators
