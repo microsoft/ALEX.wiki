@@ -20,17 +20,17 @@ ALEX has a few important differences to its standard library equivalents:
 [AlexMap](https://github.com/microsoft/ALEX/blob/master/src/core/alex_map.h) is a near drop-in replacement for [std::map](http://www.cplusplus.com/reference/map/map/).
 
 ```c++
-// T is the key type, and P is the payload type (i.e., the mapped type)
+// T is the key type, and P is the payload type (i.e., the mapped type).
 template <class T, class P, class Compare = AlexCompare, class Alloc = std::allocator<std::pair<T,P>>>
 class AlexMap;
 ```
 
 ### Constructors and Copy
 ```c++
-// Default constructor
+// Default constructor.
 AlexMap();
 
-// Constructor initializing an empty ALEX with a special key comparison object or allocator
+// Initializes an empty ALEX with a special key comparison object or allocator.
 AlexMap(const Compare& comp, const Alloc& alloc = Alloc());
 AlexMap(const Alloc& alloc);
 
@@ -45,7 +45,7 @@ AlexMap(InputIterator first, InputIterator last, const Alloc& alloc = Alloc());
 // Copy constructor. The newly initialized ALEX will contain a copy of all key/payload pairs.
 AlexMap(const AlexMap& other);
 
-// Assignment operator. All the key/payload pairs are copied
+// Assignment operator. All the key/payload pairs are copied.
 AlexMap& operator=(const AlexMap& other);
 
 // Bulk loads a sorted array of key-payload pairs.
@@ -79,9 +79,6 @@ bool empty() const;
 
 // Returns number of elements in the container.
 size_t size() const;
-
-// This is just a function required by the STL standard.
-size_t max_size() const;
 ```
 
 ### Element access
@@ -89,7 +86,8 @@ size_t max_size() const;
 // If the input key matches the key of an element in the container,
 // the function returns a reference to its payload.
 // If the input key does not match the key of any element in the container,
-// the function inserts a new element with that key and returns a reference to its payload.
+// the function inserts a new element with that key and returns a reference
+// to its payload.
 P& operator[] (const T& key);
 
 // If the input key matches the key of an element in the container,
@@ -109,30 +107,30 @@ const P& at(const T& key) const;
 // false.
 std::pair<iterator, bool> insert(const V& value);
 
-// Same as above
+// Same as above.
 std::pair<iterator, bool> insert(const T& key, const P& payload);
 
-// Insert all elements in [first, last)
+// Inserts all elements in [first, last).
 template <class InputIterator>
 void insert(InputIterator first, InputIterator last);
 
-// Erases all keys with a certain key value
+// Erases all keys with a certain key value.
 int erase(const T& key);
 
-// Erases element pointed to by iterator
+// Erases element pointed to by iterator.
 void erase(iterator it);
 
-// Swaps all content of this container with another
+// Swaps all content of this container with another.
 void swap(const AlexMap& other);
 
-// Removes all elements
+// Removes all elements.
 void clear();
 ```
 
 ### Operations
 ```c++
 // If the key exists, returns an iterator to its element.
-// Otherwise, return iterator to end.
+// Otherwise, returns iterator to end.
 iterator find(const T& key);
 const_iterator find(const T& key) const;
 
@@ -172,17 +170,17 @@ const struct Stats& get_stats() const;
 [AlexMultimap](https://github.com/microsoft/ALEX/blob/master/src/core/alex_multimap.h) is a near drop-in replacement for [std::multimap](http://www.cplusplus.com/reference/map/multimap/).
 
 ```c++
-// T is the key type, and P is the payload type (i.e., the mapped type)
+// T is the key type, and P is the payload type (i.e., the mapped type).
 template <class T, class P, class Compare = AlexCompare, class Alloc = std::allocator<std::pair<T,P>>>
 class AlexMultimap;
 ```
 
 ### Constructors and Copy
 ```c++
-// Default constructor
+// Default constructor.
 AlexMultimap();
 
-// Constructor initializing an empty ALEX with a special key comparison object or allocator
+// Initializes an empty ALEX with a special key comparison object or allocator.
 AlexMultimap(const Compare& comp, const Alloc& alloc = Alloc());
 AlexMultimap(const Alloc& alloc);
 
@@ -197,7 +195,7 @@ AlexMultimap(InputIterator first, InputIterator last, const Alloc& alloc = Alloc
 // Copy constructor. The newly initialized ALEX will contain a copy of all key/payload pairs.
 AlexMultimap(const AlexMap& other);
 
-// Assignment operator. All the key/payload pairs are copied
+// Assignment operator. All the key/payload pairs are copied.
 AlexMultimap& operator=(const AlexMap& other);
 
 // Bulk loads a sorted array of key-payload pairs.
@@ -226,47 +224,60 @@ const_reverse_iterator crend() const;
 
 ### Capacity
 ```c++
+// Returns true if there are no elements in the container.
 bool empty() const;
 
+// Returns number of elements in the container.
 size_t size() const;
-
-size_t max_size() const;
 ```
 
 ### Modifiers
 ```c++
+// Inserts the value and returns an iterator to it.
 iterator insert(const V& value);
 
+// Same as above.
+iterator insert(const T& key, const P& payload);
+
+// Inserts all elements in [first, last).
 template <class InputIterator>
 void insert(InputIterator first, InputIterator last);
 
-iterator insert(const T& key, const P& payload);
-
-// Erases all keys with a certain key value
+// Erases all keys with a certain key value.
 int erase(const T& key);
 
-// Erases element pointed to by iterator
+// Erases element pointed to by iterator.
 void erase(iterator it);
 
+// Swaps all content of this container with another.
 void swap(const AlexMap& other);
 
-// Removes all elements
+// Removes all elements.
 void clear();
 ```
 
 ### Operations
 ```c++
+// If the key exists, returns an iterator to its element.
+// Otherwise, returns iterator to end.
 iterator find(const T& key);
 const_iterator find(const T& key) const;
 
+// Returns number of elements with the input key.
 size_t count(const T& key);
 
+// Returns iterator to the first element whose key is not
+// less than the input key.
 iterator lower_bound(const T& key);
 const_iterator lower_bound(const T& key) const;
 
+// Returns iterator to the first element whose key is greater
+// than the input key.
 iterator upper_bound(const T& key);
 const_iterator upper_bound(const T& key) const;
 
+// Returns the bounds of a range that includes all the elements
+// which have a key equivalent to the input key.
 std::pair<iterator, iterator> equal_range(const T& key);
 std::pair<const_iterator, const_iterator> equal_range(const T& key) const;
 ```
@@ -288,17 +299,17 @@ const struct Stats& get_stats() const;
 [Alex](https://github.com/microsoft/ALEX/blob/master/src/core/alex.h) is the internal implementation that supports both AlexMap and AlexMultimap. It exposes slightly more functionality.
 
 ```c++
-// T is the key type, and P is the payload type (i.e., the mapped type)
+// T is the key type, and P is the payload type (i.e., the mapped type).
 template <class T, class P, class Compare = AlexCompare, class Alloc = std::allocator<std::pair<T,P>>, bool allow_duplicates = true>
 class Alex;
 ```
 
 ### Constructors and Copy
 ```c++
-// Default constructor
+// Default constructor.
 Alex();
 
-// Constructor initializing an empty ALEX with a special key comparison object or allocator
+// Initializes an empty ALEX with a special key comparison object or allocator.
 Alex(const Compare& comp, const Alloc& alloc = Alloc());
 Alex(const Alloc& alloc);
 
@@ -313,7 +324,7 @@ Alex(InputIterator first, InputIterator last, const Alloc& alloc = Alloc());
 // Copy constructor. The newly initialized ALEX will contain a copy of all key/payload pairs.
 Alex(const AlexMap& other);
 
-// Assignment operator. All the key/payload pairs are copied
+// Assignment operator. All the key/payload pairs are copied.
 Alex& operator=(const AlexMap& other);
 
 // Bulk loads a sorted array of key-payload pairs.
@@ -342,50 +353,67 @@ const_reverse_iterator crend() const;
 
 ### Capacity
 ```c++
+// Returns true if there are no elements in the container.
 bool empty() const;
 
+// Returns number of elements in the container.
 size_t size() const;
-
-size_t max_size() const;
 ```
 
 ### Modifiers
 ```c++
+// If allow_duplicates is true, then this function follows the behavior
+// of AlexMultimap::insert and always sets the second element of the
+// returned pair to true.
+// If allow_duplicates is false, then this function follows the behavior
+// of AlexMap::insert.
 std::pair<iterator, bool> insert(const V& value);
 
+// Same as above.
+std::pair<iterator, bool> insert(const T& key, const P& payload);
+
+// Inserts all elements in [first, last).
 template <class InputIterator>
 void insert(InputIterator first, InputIterator last);
 
-std::pair<iterator, bool> insert(const T& key, const P& payload);
-
-// Erases all keys with a certain key value
+// Erases all keys with a certain key value.
 int erase(const T& key);
 
-// Erases the left-most key with the given key value
+// Erases the left-most key with the given key value.
 int erase_one(const T& key);
 
-// Erases element pointed to by iterator
+// Erases element pointed to by iterator.
 void erase(iterator it);
 
+// Swaps all content of this container with another.
 void swap(const AlexMap& other);
 
-// Removes all elements
+// Removes all elements.
 void clear();
 ```
 
 ### Operations
 ```c++
+// If the key exists, returns an iterator to its element.
+// Otherwise, returns iterator to end.
 iterator find(const T& key);
 const_iterator find(const T& key) const;
 
+// Returns number of elements with the input key.
 size_t count(const T& key);
 
+// Returns iterator to the first element whose key is not
+// less than the input key.
 iterator lower_bound(const T& key);
 const_iterator lower_bound(const T& key) const;
 
+// Returns iterator to the first element whose key is greater
+// than the input key.
 iterator upper_bound(const T& key);
 const_iterator upper_bound(const T& key) const;
 
+// Returns the bounds of a range that includes all the elements
+// which have a key equivalent to the input key.
 std::pair<iterator, iterator> equal_range(const T& key);
 std::pair<const_iterator, const_iterator> equal_range(const T& key) const;
 
