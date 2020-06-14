@@ -74,29 +74,47 @@ const_reverse_iterator crend() const;
 
 ### Capacity
 ```c++
+// Returns true if there are no elements in the container.
 bool empty() const;
 
+// Returns number of elements in the container.
 size_t size() const;
 
+// This is just a function required by the STL standard.
 size_t max_size() const;
 ```
 
 ### Element access
 ```c++
+// If the input key matches the key of an element in the container,
+// the function returns a reference to its payload.
+// If the input key does not match the key of any element in the container,
+// the function inserts a new element with that key and returns a reference to its payload.
 P& operator[] (const T& key);
 
+// If the input key matches the key of an element in the container,
+// the function returns a reference to its payload.
+// If the input key does not match the key of any element in the container,
+// the function throws an exception.
 P& at(const T& key);
 const P& at(const T& key) const;
 ```
 
 ### Modifiers
 ```c++
+// If the input key does not already exist in the container, this function inserts
+// the value and returns an iterator to the inserted element and the boolean true.
+// If the input key already exists in the container, no insert occurs and this
+// function returns an iterator to the existing element with that key and the boolean
+// false.
 std::pair<iterator, bool> insert(const V& value);
 
+// Same as above
+std::pair<iterator, bool> insert(const T& key, const P& payload);
+
+// Insert all elements in [first, last)
 template <class InputIterator>
 void insert(InputIterator first, InputIterator last);
-
-std::pair<iterator, bool> insert(const T& key, const P& payload);
 
 // Erases all keys with a certain key value
 int erase(const T& key);
@@ -104,6 +122,7 @@ int erase(const T& key);
 // Erases element pointed to by iterator
 void erase(iterator it);
 
+// Swaps all content of this container with another
 void swap(const AlexMap& other);
 
 // Removes all elements
@@ -112,17 +131,26 @@ void clear();
 
 ### Operations
 ```c++
+// If the key exists, returns an iterator to its element.
+// Otherwise, return iterator to end.
 iterator find(const T& key);
 const_iterator find(const T& key) const;
 
+// Returns number of elements with the input key.
 size_t count(const T& key);
 
+// Returns iterator to the first element whose key is not
+// less than the input key.
 iterator lower_bound(const T& key);
 const_iterator lower_bound(const T& key) const;
 
+// Returns iterator to the first element whose key is greater
+// than the input key.
 iterator upper_bound(const T& key);
 const_iterator upper_bound(const T& key) const;
 
+// Returns the bounds of a range that includes all the elements
+// which have a key equivalent to the input key.
 std::pair<iterator, iterator> equal_range(const T& key);
 std::pair<const_iterator, const_iterator> equal_range(const T& key) const;
 ```
