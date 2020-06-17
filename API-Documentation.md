@@ -298,7 +298,7 @@ const struct Stats& get_stats() const;
 
 # Alex Documentation
 
-[Alex](https://github.com/microsoft/ALEX/blob/master/src/core/alex.h) is the internal implementation that supports both AlexMap and AlexMultimap. It exposes slightly more functionality.
+[Alex](https://github.com/microsoft/ALEX/blob/master/src/core/alex.h) is the internal implementation that supports both AlexMap and AlexMultimap. It exposes slightly more functionality. In particular, the Alex class allows you to access the payload of a key directly using `get_payload()`, without the overhead of constructing an iterator.
 
 ```c++
 // T is the key type, and P is the payload type (i.e., the mapped type).
