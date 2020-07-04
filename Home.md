@@ -2,20 +2,23 @@
 
 ALEX is a ML-enhanced range index, similar in functionality to a B+ Tree.
 Our implementation is a near drop-in replacement for std::map or std::multimap.
-You can learned more about ALEX in our [SIGMOD 2020 paper](https://dl.acm.org/doi/pdf/10.1145/3318464.3389711).
+You can learn more about ALEX in our [SIGMOD 2020 paper](https://dl.acm.org/doi/pdf/10.1145/3318464.3389711).
 
 ### Table of Contents
 **[Getting Started](#getting-started)**<br>
 **[Design Overview](#design-overview)**<br>
+**[API Documentation](#api-documentation)**<br>
 **[Contributing](#contributing)**<br>
 
 # Getting Started
 ALEX can be used as a header-only library.
-All relevant header files are found in [src/core](https://github.com/microsoft/ALEX/tree/master/src/core).
+All relevant header files are found in [src/core](src/core).
+You will need to compile your program with at least the C++14 standard (e.g., `-std=c++14`).
+
 In this repository, we include three programs that you can compile and run:
-- An [example program](https://github.com/microsoft/ALEX/blob/master/src/examples/main.cpp) of how to use ALEX.
-- A [simple benchmark](https://github.com/microsoft/ALEX/blob/master/src/benchmark/main.cpp) that measures the throughput of running point lookups and inserts on ALEX (explained in detail below).
-- [Unit tests](https://github.com/microsoft/ALEX/blob/master/test/unittest_main.cpp).
+- An [example program](src/examples/main.cpp) of how to use ALEX.
+- A [simple benchmark](src/benchmark/main.cpp) that measures the throughput of running point lookups and inserts on ALEX (explained in detail below).
+- [Unit tests](test/unittest_main.cpp).
 
 On Windows, simply load this repository into Visual Studio as a CMake project.
 On Linux/Mac, use the following commands:
@@ -59,7 +62,7 @@ To run one example workload on this dataset:
 You can also run this benchmark on your own dataset.
 Your keys will need to be in either binary format or text format (one key per line).
 If the data type of your keys is not `double`, you will need to modify `#define KEY_TYPE double` to
-`#define KEY_TYPE [your data type]` in [src/benchmark/main.cpp](https://github.com/microsoft/ALEX/blob/master/src/benchmark/main.cpp).
+`#define KEY_TYPE [your data type]` in [src/benchmark/main.cpp](src/benchmark/main.cpp).
 
 # Design Overview
 Like the B+ Tree, ALEX is a data structure that indexes sorted data and supports workloads that contain a mix of point lookups, short range queries, inserts, updates, and deletes.
@@ -70,7 +73,7 @@ ALEX also automatically adapts its internal models and tree structure to efficie
 ALEX is inspired by the [original learned index from Kraska et al.](https://dl.acm.org/doi/pdf/10.1145/3183713.3196909).
 However, that work only supports reads (i.e., point lookups and range queries), while ALEX also efficiently supports write (i.e., inserts, updates, and deletes).
 
-In [our paper](https://dl.acm.org/doi/pdf/10.1145/3318464.3389711), we show that ALEX outperfroms alternatives in both speed and size:
+In [our paper](https://dl.acm.org/doi/pdf/10.1145/3318464.3389711), we show that ALEX outperforms alternatives in both speed and size:
 - On read-only workloads, ALEX beats the [original learned index from Kraska et al.](https://dl.acm.org/doi/pdf/10.1145/3183713.3196909) by
   up to 2.2X on performance with up to 15X smaller index size.
 - Across the spectrum of read-write workloads, ALEX beats
