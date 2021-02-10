@@ -446,8 +446,8 @@ Alloc get_allocator() const;
 const struct Stats& get_stats() const;
 
 // Size in bytes of all the model nodes (including pointers) and metadata in data nodes
-long long model_size();
+long long model_size() const;
 
 // Size in bytes of all the keys, payloads, and bitmaps stored in this index
-long long data_size();
+long long data_size() const;
 ```
